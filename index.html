@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#B9D9EB">
+  <meta name="description" content="Dang Hoang — strategy and operations, digital commerce, and business transformation.">
+  <title>Dang Hoang — Strategy &amp; Operations</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #B9D9EB;
+      --blue-deep: #1F5D7A;
+      --ink: #152936;
+      --muted: #536774;
+      --paper: #F7FAFC;
+      --line: #DCE7ED;
+      --white: #FFFFFF;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+    a { color: var(--blue-deep); text-underline-offset: .2em; }
+    a:hover { color: #123E56; }
+    .topbar { position: sticky; top: 0; z-index: 5; background: rgb(247 250 252 / 94%); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .nav { max-width: 1120px; min-height: 68px; margin: auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+    .navlinks { display: flex; gap: clamp(14px, 3vw, 32px); align-items: center; }
+    .navlinks a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 600; }
+    .navlinks a:hover, .navlinks a:focus-visible { color: var(--blue-deep); }
+    main { max-width: 1120px; margin: auto; padding: 0 28px 90px; }
+    .hero { position: relative; overflow: hidden; margin: 38px 0 34px; padding: clamp(36px, 7vw, 82px); border-radius: 26px; background: var(--blue); }
+    .hero::after { content: ""; position: absolute; width: 280px; height: 280px; border: 1px solid rgb(31 93 122 / 18%); border-radius: 50%; right: -82px; top: -104px; box-shadow: 0 0 0 35px rgb(31 93 122 / 5%), 0 0 0 70px rgb(31 93 122 / 4%); }
+    .eyebrow { margin: 0 0 14px; color: var(--blue-deep); text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 800; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin-bottom: 18px; font-family: var(--serif); font-size: clamp(2.8rem, 8vw, 5.5rem); font-weight: 500; letter-spacing: -.055em; line-height: .98; }
+    .intro { max-width: 650px; margin-bottom: 28px; color: #234454; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .socials { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border: 1px solid rgb(21 41 54 / 18%); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 700; transition: background .18s, transform .18s; }
+    .pill:hover { transform: translateY(-2px); background: rgb(255 255 255 / 45%); color: var(--ink); }
+    .section { padding: 40px 0 14px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    h2 { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 500; letter-spacing: -.035em; }
+    .section-note { margin: 0; color: var(--muted); font-size: .9rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 17px; background: var(--white); }
+    .card-wide { grid-column: 1 / -1; }
+    .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 8px 20px; margin-bottom: 8px; }
+    h3 { margin: 0; font-size: 1.08rem; line-height: 1.35; }
+    .place, .meta { color: var(--muted); font-size: .88rem; }
+    .meta { margin-bottom: 12px; }
+    .tag { display: inline-block; padding: 4px 9px; border-radius: 999px; background: #EAF4F9; color: var(--blue-deep); font-size: .76rem; font-weight: 750; }
+    ul { margin: 12px 0 0; padding-left: 1.15rem; }
+    li { padding-left: .18rem; margin: 7px 0; }
+    li::marker { color: #4D94B8; }
+    .role { margin: 2px 0 10px; color: var(--blue-deep); font-weight: 650; }
+    .subhead { margin: 20px 0 8px; font-size: .9rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .09em; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .skills li { margin: 0; padding: 7px 11px; border-radius: 8px; background: #EEF4F7; color: #304C5C; font-size: .9rem; }
+    .footer { max-width: 1120px; margin: auto; padding: 20px 28px 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    .footer a { margin-left: 14px; }
+    @media (max-width: 700px) {
+      .nav { min-height: 62px; padding: 0 18px; align-items: start; flex-direction: column; justify-content: center; gap: 3px; }
+      .navlinks { width: 100%; gap: 20px; overflow-x: auto; padding: 3px 0 7px; }
+      .navlinks a { white-space: nowrap; font-size: .83rem; }
+      main { padding: 0 18px 60px; }
+      .hero { margin-top: 22px; border-radius: 20px; }
+      .grid { grid-template-columns: 1fr; }
+      .card-wide { grid-column: auto; }
+      .section-head { align-items: start; flex-direction: column; gap: 4px; }
+      .footer { padding-inline: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">Dang Hoang</a>
+      <div class="navlinks">
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#additional">Additional info</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="intro-title">
+      <p class="eyebrow">Strategy · Operations · Digital commerce</p>
+      <h1 id="intro-title">Dang Hoang</h1>
+      <p class="intro">I work at the intersection of strategy, analytics, and execution—helping teams turn ambitious ideas into practical plans and measurable progress.</p>
+      <div class="socials">
+        <a class="pill" href="https://www.linkedin.com/in/hai-dang-hoang/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://github.com/danghoang-ops" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="section-head"><h2 id="education-title">Education</h2><p class="section-note">Learning across business, data, and technology</p></div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><h3>Columbia Business School</h3><span class="place">New York, NY</span></div>
+          <p class="meta">MBA · 2025–2027</p>
+          <p><span class="tag">Media &amp; Technology Track: Strategy</span></p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Minerva University</h3><span class="place">San Francisco, CA</span></div>
+          <p class="meta">BS · Finance, Data Science &amp; Statistics · May 2021</p>
+          <p>GPA: 3.95/4.00 · Top 5% in a class of 170</p>
+          <ul>
+            <li>Semester-long rotations in five countries: the U.S., South Korea, India, Germany, and Argentina.</li>
+            <li>FP&amp;A internship at Unilever, building financial models for a B2C e-commerce platform.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="section-head"><h2 id="experience-title">Experience</h2><p class="section-note">Building strategy and getting the details done</p></div>
+      <div class="grid">
+        <article class="card card-wide">
+          <div class="card-top"><h3>TikTok Commerce &amp; Global Services LLC</h3><span class="place">New York, NY</span></div>
+          <p class="role">Monetization Strategy &amp; Operations (MSO) Intern</p>
+          <ul>
+            <li>Redesigned and standardized TAM (Target Addressable Market) estimation models and the operating cadence, improving accuracy, traceability, and refresh efficiency. Simplified the model structure and saved an estimated 3–4 working days per refresh cycle.</li>
+            <li>Delivered leadership-ready TAM and Share of Wallet analyses for H2 planning, C-level discussions, and ad hoc requests.</li>
+            <li>Expanded model capabilities, including traffic estimation, and finalized outputs using internal and external data for 400+ key accounts.</li>
+            <li>Supported sales planning and cross-functional decision-making through target-setting support across 4,000+ accounts.</li>
+          </ul>
+        </article>
+
+        <article class="card card-wide">
+          <div class="card-top"><h3>Boston Consulting Group</h3><span class="place">Ho Chi Minh City, Vietnam</span></div>
+          <p class="role">Consultant · Fast-tracked to Senior Associate</p>
+          <p class="meta">Associate, 2022–2024 · Senior Associate, 2024–2025 · Consultant, 2025</p>
+          <p class="subhead">Select project experience</p>
+
+          <h3>National blockchain network roadmap for Vietnam</h3>
+          <ul>
+            <li>Led a six-person team conducting market intelligence, competitive benchmarking, data analysis, financial modeling, and use-case prioritization for a national blockchain network roadmap.</li>
+            <li>Developed a roadmap for a $500M client investment amid regulatory ambiguity.</li>
+            <li>Defined the vision, monetization and operating model, and go-to-market roadmap, partnering with experts and cross-functional stakeholders, including C-suite leaders, Product, and Engineering.</li>
+            <li>Projected the network to reach a $1.7B valuation.</li>
+          </ul>
+
+          <h3 class="subhead">Insurance digital sales boost for a leading bank</h3>
+          <ul>
+            <li>Designed a new digital insurance sales funnel, customer database, and Salesforce CRM system; refreshed sales scripts using data-backed customer insights and led implementation training for 200+ sales agents.</li>
+            <li>Delivered 32% annual sales uplift (approximately $5M) and increased market share from fourth to second among approximately 30 banks.</li>
+            <li>Launched and managed pilot and scale-up programs, iterating after launch through feedback, data analysis, and visualizations.</li>
+          </ul>
+
+          <h3 class="subhead">Digital upskilling program for Malaysian vocational graduates</h3>
+          <ul>
+            <li>Owned the product lifecycle from concept to launch for a focused 250-hour curriculum, informed by user research and collaboration with 20+ industry experts and employers.</li>
+            <li>Helped secure $20M in fundraising, 1,000+ student enrollments, and 10+ employer partnerships.</li>
+            <li>Designed and launched an e-learning platform for 1,000+ learners by defining the user journey, wireframing, and iterating with a SaaS vendor.</li>
+            <li>Established rollout processes, trained 20 instructors, defined KPIs, and built post-launch feedback loops and iterations to support retention and productivity.</li>
+            <li>Achieved 50%+ student income uplift and contributed to an impact ambition to scale to $1B.</li>
+          </ul>
+
+          <h3 class="subhead">Procurement restructuring and process improvement for an energy company</h3>
+          <ul>
+            <li>Used learner surveys and interviews to identify capability gaps and develop C-level coaching programs and function-specific learning roadmaps.</li>
+            <li>Secured executive buy-in and enabled organization-wide restructuring for 1,000+ employees.</li>
+            <li>Designed and delivered 150+ hours of staff training, implementing process improvements that reduced purchase time by 25%.</li>
+          </ul>
+        </article>
+
+        <article class="card card-wide">
+          <div class="card-top"><h3>Suntory PepsiCo Vietnam Beverage</h3><span class="place">Ho Chi Minh City, Vietnam</span></div>
+          <p class="role">Management Trainee · Rotational program through Finance, Reporting, Sales &amp; Marketing</p>
+          <ul>
+            <li>Built automated KPI, balance sheet, and P&amp;L dashboards and visualizations in Power BI and SAP, replacing manual reporting in partnership with IT and saving the Finance team three working days per month.</li>
+            <li>Drove sales enablement with customer insights by conducting 600+ vendor visits.</li>
+            <li>Designed and launched Aquafina Water vending machines and sustainable fashion items with designers and vendors, strengthening sustainability branding with 50 machines installed and 130K bottles recycled nationwide.</li>
+            <li>Built financial models to align cross-functional teams and implemented recyclable packaging changes for Aquafina Water, delivering $250K in annual savings.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="additional" aria-labelledby="additional-title">
+      <div class="section-head"><h2 id="additional-title">Additional Information</h2></div>
+      <div class="grid">
+        <article class="card">
+          <h3>Work authorization</h3>
+          <p class="meta">STEM MBA · Three-year OPT eligible</p>
+        </article>
+        <article class="card">
+          <h3>Skills</h3>
+          <ul class="skills" aria-label="Skills">
+            <li>Python</li><li>SQL</li><li>Power BI</li><li>Lark Suite</li><li>G Suite</li><li>SAP</li><li>Asana</li><li>Miro</li><li>Canva</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">© <span id="year">2026</span> Dang Hoang <a href="https://www.linkedin.com/in/hai-dang-hoang/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/danghoang-ops" target="_blank" rel="noreferrer">GitHub</a></footer>
+</body>
+</html>
